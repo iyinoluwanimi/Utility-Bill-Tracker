@@ -1,0 +1,53 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class User {
+  - name : String
+  - email : String
+  - passwordHash : String
+  - role : UserRole
+}
+class Neighbour {
+  - flatNumber : String
+  - active : boolean
+  + update(flatNumber, active)
+}
+class ElectricityBill {
+  - month : YearMonth
+  - totalUnits : float
+  - costPerUnit : float
+  + total() : float
+}
+class UsageRecord {
+  - units : float
+}
+class BillAllocation {
+  + getAmountDue() : float
+  + getAmountPaid() : float
+  + getBalance() : float
+  + getStatus() : BillStatus
+}
+class Payment {
+  - amount : float
+  - submittedAt : LocalDateTime
+  - status : PaymentStatus
+  + confirm()
+  + reject()
+}
+
+enum UserRole {
+  ADMIN
+  NEIGHBOUR
+}
+enum BillStatus {
+  UNPAID
+  PARTIALLY_PAID
+  PAID
+}
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+}
+
+@enduml

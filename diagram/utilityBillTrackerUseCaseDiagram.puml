@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+actor Administrator
+actor Neighbour
+rectangle UtilityBillTracker {
+  usecase "Log in" as U0
+  usecase "Add / update neighbour" as U1
+  usecase "Create monthly bill with readings" as U2
+  usecase "Confirm / reject payment" as U3
+  usecase "View all balances" as U4
+  usecase "View my bills" as U5
+  usecase "Submit payment" as U6
+  usecase "View payment history" as U7
+}
+Administrator --> U0
+Administrator --> U1
+Administrator --> U2
+Administrator --> U3
+Administrator --> U4
+Neighbour --> U0
+Neighbour --> U5
+Neighbour --> U6
+Neighbour --> U7
+
+@enduml
