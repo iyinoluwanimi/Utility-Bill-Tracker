@@ -1,6 +1,6 @@
 package com.friendlyNeighbours;
 
-public class Neighbour { 
+public class Neighbour {
     private String flatNumber;
     private boolean active;
 
