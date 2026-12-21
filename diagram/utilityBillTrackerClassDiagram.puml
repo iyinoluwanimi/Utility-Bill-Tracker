@@ -4,7 +4,7 @@
 class User {
   - name : String
   - email : String
-  - password : String
+  - passwordHash : String
   - role : UserRole
 }
 class Neighbour {
@@ -49,5 +49,14 @@ enum PaymentStatus {
   CONFIRMED
   REJECTED
 }
+
+User "1" <-- "0..1" Neighbour
+Neighbour "1" <-- "0..*" UsageRecord
+ElectricityBill "1" <-- "0..*" UsageRecord
+BillAllocation "1" --> "1" UsageRecord
+BillAllocation "1" *-- "0..*" Payment
+User ..> UserRole
+BillAllocation ..> BillStatus
+Payment ..> PaymentStatus
 
 @enduml
