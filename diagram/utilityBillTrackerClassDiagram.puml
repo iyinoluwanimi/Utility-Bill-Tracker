@@ -1,43 +1,20 @@
 @startuml
-'https://plantuml.com/class-diagram
-
-class User {
-  - name : String
-  - email : String
-  - passwordHash : String
-  - role : UserRole
-}
-class Neighbour {
-  - flatNumber : String
-  - active : boolean
-  + update(flatNumber, active)
-}
-class ElectricityBill {
-  - month : YearMonth
-  - totalUnits : float
-  - costPerUnit : float
-  + total() : float
-}
-class UsageRecord {
-  - units : float
-}
-class BillAllocation {
-  + getAmountDue() : float
-  + getAmountPaid() : float
-  + getBalance() : float
-  + getStatus() : BillStatus
-}
-class Payment {
-  - amount : float
-  - submittedAt : LocalDateTime
-  - status : PaymentStatus
-  + confirm()
-  + reject()
-}
-
 enum UserRole {
   ADMIN
   NEIGHBOUR
+}
+enum BillType {
+  ELECTRICITY
+  WATER
+  WASTE
+  SECURITY
+  SEWAGE
+  DONATION
+}
+enum SplitMethod {
+  BY_USAGE
+  TOTAL_SPLIT
+  PER_PERSON
 }
 enum BillStatus {
   UNPAID
@@ -49,14 +26,49 @@ enum PaymentStatus {
   CONFIRMED
   REJECTED
 }
-
+class User {
+  - name : String
+  - email : String
+  - passwordHash : String
+  - role : UserRole
+}
+class Neighbour {
+  - flatNumber : String
+  - adults : int
+  - children : int
+  - active : boolean
+  - exempt : Set<BillType>
+  + weightedPeople() : BigDecimal
+}
+class Bill {
+  - type : BillType
+  - label : String
+  - month : YearMonth
+  - method : SplitMethod
+  - figure : BigDecimal
+  - rate : BigDecimal
+}
+class BillAllocation {
+  - amountDue : BigDecimal
+  + getAmountPaid() : BigDecimal
+  + getBalance() : BigDecimal
+  + getStatus() : BillStatus
+}
+class Payment {
+  - amount : BigDecimal
+  - submittedAt : LocalDateTime
+  - status : PaymentStatus
+  + confirm()
+  + reject()
+}
 User "1" <-- "0..1" Neighbour
-Neighbour "1" <-- "0..*" UsageRecord
-ElectricityBill "1" <-- "0..*" UsageRecord
-BillAllocation "1" --> "1" UsageRecord
+BillAllocation "0..*" --> "1" Neighbour
+BillAllocation "0..*" --> "1" Bill
 BillAllocation "1" *-- "0..*" Payment
 User ..> UserRole
+Bill ..> BillType
+Bill ..> SplitMethod
+Neighbour ..> BillType
 BillAllocation ..> BillStatus
 Payment ..> PaymentStatus
-
 @enduml

@@ -2,24 +2,27 @@
 left to right direction
 actor Administrator
 actor Neighbour
-rectangle UtilityBillTracker {
+rectangle FriendlyNeighbours {
   usecase "Log in" as U0
-  usecase "Add / update neighbour" as U1
-  usecase "Create monthly bill with readings" as U2
-  usecase "Confirm / reject payment" as U3
-  usecase "View all balances" as U4
-  usecase "View my bills" as U5
-  usecase "Submit payment" as U6
-  usecase "View payment history" as U7
+  usecase "Add / update neighbour\n(adults and children)" as U1
+  usecase "Exempt a flat from a bill type" as U2
+  usecase "Create bill\n(electricity, water, waste,\nsecurity, sewage, donation)" as U3
+  usecase "Exempt a flat for one month" as U4
+  usecase "Confirm / reject payment" as U5
+  usecase "View all balances" as U6
+  usecase "View my bills" as U7
+  usecase "Submit payment" as U8
+  usecase "View payment history" as U9
 }
 Administrator --> U0
 Administrator --> U1
 Administrator --> U2
 Administrator --> U3
-Administrator --> U4
+Administrator --> U5
+Administrator --> U6
+U3 ..> U4 : <<include>>
 Neighbour --> U0
-Neighbour --> U5
-Neighbour --> U6
 Neighbour --> U7
-
+Neighbour --> U8
+Neighbour --> U9
 @enduml
