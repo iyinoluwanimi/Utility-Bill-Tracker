@@ -1,4 +1,4 @@
-package com.friendlyNeighbours;
+package com.friendlyNeighbours.data.models;
 
 public enum UserRole {
     ADMIN,
